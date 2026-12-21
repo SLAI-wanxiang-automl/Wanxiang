@@ -3,7 +3,7 @@
 Group repository: https://github.com/xiong504/Wanxiang
 Branch: `1-q1-workflow-reproduction`. Q1 author: 陆亦帆 (student ID: 2353549).
 
-This directory follows Q2's `README.md`, `REPORT.md`, `run_experiment.py` and `results/` layout. Read [REPORT.md](REPORT.md) or [REPORT.pdf](report/REPORT.pdf) for the full report.
+This directory is `coursework/q1/`, alongside Q2 and Q3, and follows Q2's `README.md`, `REPORT.md`, `run_experiment.py` and `results/` layout. Read [REPORT.md](REPORT.md) or [REPORT.pdf](report/REPORT.pdf) for the full report.
 
 ## Settings
 
@@ -19,19 +19,19 @@ From the repository root, using Python 3.11 (Windows PowerShell):
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r q1/requirements.txt
-.\.venv\Scripts\python.exe q1/run_experiment.py
+.\.venv\Scripts\python.exe -m pip install -r coursework/q1/requirements.txt
+.\.venv\Scripts\python.exe coursework/q1/run_experiment.py
 ```
 
 With dependencies already installed:
 
 ```bash
-python q1/run_experiment.py
-python q1/run_experiment.py packages/energy-expert/dataset/PVOD/station00.csv --output q1/results
-python q1/check_results.py --output q1/results
+python coursework/q1/run_experiment.py
+python coursework/q1/run_experiment.py packages/energy-expert/dataset/PVOD/station00.csv --output coursework/q1/results
+python coursework/q1/check_results.py --output coursework/q1/results
 ```
 
-The entry point locates the package from its own path, invokes the unchanged official example, and checks the saved forecasts automatically. No `coursework/` directory or LLM API is needed. `requirements.txt` pins the minimal dependency set used here, rather than the full `uv.lock` environment.
+The entry point locates the package from its own path, invokes the unchanged official example, and checks the saved forecasts automatically. It resolves the repository root two levels above `coursework/q1/`; no LLM API is needed. `requirements.txt` pins the minimal dependency set used here, rather than the full `uv.lock` environment.
 
 ## Results and outputs
 
@@ -42,8 +42,12 @@ AutoRidge ranks first on validation MAE. Test MAE/RMSE are 0.350358/0.697265 for
 To rebuild the report from saved results (requires the Windows Microsoft YaHei font):
 
 ```bash
-python -m pip install -r q1/requirements-report.txt
-python q1/build_report.py
+python -m pip install -r coursework/q1/requirements-report.txt
+python coursework/q1/build_report.py
 ```
 
-This writes `q1/REPORT.md`, `q1/report/REPORT.pdf` and report figures without retraining. Member identity and actual contributions must be supplied by the group.
+This writes `coursework/q1/REPORT.md`, `coursework/q1/report/REPORT.pdf` and report figures without retraining.
+
+Provenance: `source_commit` (also `commit` and `git_commit` for compatibility) identifies the official baseline. `q1_commit` identifies the Q1 code at run start; `q1_code_worktree_dirty` and `q1_code_sha256` expose local code edits and file hashes. Outputs are committed after execution.
+
+Reproduce with the pinned `coursework/q1/requirements.txt`, not `uv.lock`. Conclusions apply to the recorded environment; retain dependency, inner-window and clipping differences when comparing Q1 with Q2. Numerical equivalence across dependency versions has not been tested.

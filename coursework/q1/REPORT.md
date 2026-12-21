@@ -90,7 +90,7 @@ MAE 是主要选择指标，RMSE 用于观察较大偏差的影响。两者在�
 | statsforecast | 2.0.3 | mlforecast | 1.0.2 |
 | optuna | 4.5.0 | utilsforecast | 0.2.15 |
 
-运行于 Windows CPU，数值计算采用单线程。本机使用复用既有科学计算包的 Python 3.11 虚拟环境，安装所需依赖，未执行完整 uv.lock 同步。精确版本见 q1/requirements.txt 和 results/environment.json。本次复现指定数值评测，不需要 LLM API。
+运行于 Windows CPU，数值计算采用单线程。本机使用复用既有科学计算包的 Python 3.11 虚拟环境，安装所需依赖，未执行完整 uv.lock 同步。精确版本见 coursework/q1/requirements.txt 和 results/environment.json。本次复现指定数值评测，不需要 LLM API。
 
 ### 2. 官方运行命令与随机性控制
 
@@ -101,10 +101,10 @@ python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `
   --models SeasonalNaive AutoRidge --h 96 --step 96 --context 672 `
   --season-length 96 --num-samples 3 --top-k 2 `
   --plot --plot-windows 1 --plot-seed 42 --plot-context 96 `
-  --output <作业目录>/q1/results
+  --output <作业目录>/coursework/q1/results
 ```
 
-命令按 PowerShell 续行展示；由 q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。
+命令按 PowerShell 续行展示；由 coursework/q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。
 
 ### 3. 搜索记录及最优配置
 
@@ -151,14 +151,14 @@ AutoRidge 按验证 MAE 排名第一，测试集 MAE 相对 SeasonalNaive 降低
 
 | 材料 | 位置与用途 |
 | --- | --- |
-| 本题实验入口 | q1/run_experiment.py：调用官方示例并自动核验、保存证据 |
-| 核验程序 | q1/check_results.py：复算指标、核对窗口并作图 |
-| 运行说明与依赖 | q1/README.md；q1/requirements.txt |
-| 指标与逐点预测 | q1/results/q1_metrics.csv；validation_*.csv；test_comparison_forecasts.csv |
-| 调参与环境证据 | q1/results/selection.json、environment.json、run.log |
-| 报告与绘图数据 | q1/report/；q1/results/q1_plot_data.csv |
+| 本题实验入口 | coursework/q1/run_experiment.py：调用官方示例并自动核验、保存证据 |
+| 核验程序 | coursework/q1/check_results.py：复算指标、核对窗口并作图 |
+| 运行说明与依赖 | coursework/q1/README.md；coursework/q1/requirements.txt |
+| 指标与逐点预测 | coursework/q1/results/q1_metrics.csv；validation_*.csv；test_comparison_forecasts.csv |
+| 调参与环境证据 | coursework/q1/results/selection.json、environment.json、run.log |
+| 报告与绘图数据 | coursework/q1/report/；coursework/q1/results/q1_plot_data.csv |
 
-在小组仓库根目录执行 python q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。
+在小组仓库根目录执行 python coursework/q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python coursework/q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。
 
 **本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。第一题负责人：陆亦帆（2353549）。
 
@@ -166,6 +166,6 @@ AutoRidge 按验证 MAE 排名第一，测试集 MAE 相对 SeasonalNaive 降低
 
 [1] SLAI-wanxiang-automl 项目团队. 明月·万象 Wanxiang [软件]. 提交版本 065315cc5542dcdc6963332a47c5f21e691dbae8. https://github.com/SLAI-wanxiang-automl/Wanxiang. 本文复用其数据加载、模型适配器和滚动评测实现。
 
-[2] 本次复现实验原始记录. q1/results/run.log、selection.json、environment.json 及逐点预测 CSV. 运行日期：2026-12-21。
+[2] 本次复现实验原始记录. coursework/q1/results/run.log、selection.json、environment.json 及逐点预测 CSV. 运行日期：2026-12-21。
 
 [3] 《随机过程期末作业》课程说明，第一题“复现 Agentic Workflow”。本报告范围与评价要求据此确定。

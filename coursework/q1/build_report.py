@@ -20,7 +20,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak, KeepTogether
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]
 REPORT = HERE / 'report'
 FIGURES = REPORT / 'figures'
 REPOSITORY_LAYOUT = (ROOT / 'packages/energy-expert').is_dir()
@@ -118,8 +118,8 @@ para(p, 'MAE 是主要选择指标，RMSE 用于观察较大偏差的影响。�
 p = page()
 heading(p, '四、运行环境、参数与复现记录')
 sub(p, '1. 代码版本与依赖')
-para(p, '使用官方路线 B 的 packages/energy-expert/examples/pvod_models_pipeline.py，保持其模型实现和评测程序不变。项目提交号为：')
-add(p, 'code', environment['commit'])
+para(p, '使用官方路线 B 的 packages/energy-expert/examples/pvod_models_pipeline.py，保持其模型实现和评测程序不变。官方源版本为：')
+add(p, 'code', environment['source_commit'])
 table(p, ['项目', '本次实际配置', '项目', '版本'], [
     ['Python', '3.11.9', 'matplotlib', '3.10.5'],
     ['numpy', '1.26.2', 'pandas', '2.3.1'],
@@ -127,11 +127,12 @@ table(p, ['项目', '本次实际配置', '项目', '版本'], [
     ['statsforecast', '2.0.3', 'mlforecast', '1.0.2'],
     ['optuna', '4.5.0', 'utilsforecast', '0.2.15'],
 ], [87, 145, 104, 91])
-para(p, '运行于 Windows CPU，数值计算采用单线程。本机使用复用既有科学计算包的 Python 3.11 虚拟环境，安装所需依赖，未执行完整 uv.lock 同步。精确版本见 q1/requirements.txt 和 results/environment.json。本次复现指定数值评测，不需要 LLM API。')
+para(p, '运行于 Windows CPU，Python 3.11 虚拟环境，单线程。按 coursework/q1/requirements.txt 锁定版本复现，未使用 uv.lock。结论限定于本次依赖环境；与 Q2 比较时保留依赖及评测设置差异，未验证跨版本数值等价。不需要 LLM API。')
+para(p, f'本次 Q1 代码提交：{environment["q1_commit"][:12]}；代码工作树未提交修改：{environment["q1_code_worktree_dirty"]}。完整提交号与代码哈希见 results/environment.json；结果在运行后提交。')
 sub(p, '2. 官方运行命令与随机性控制')
 para(p, '工作目录为 Wanxiang/packages/energy-expert；PYTHONPATH 指向该目录。官方运行命令如下，输出目录可改为本机绝对路径：')
-add(p, 'code', 'python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `\n  --models SeasonalNaive AutoRidge --h 96 --step 96 --context 672 `\n  --season-length 96 --num-samples 3 --top-k 2 `\n  --plot --plot-windows 1 --plot-seed 42 --plot-context 96 `\n  --output <作业目录>/q1/results')
-para(p, '命令按 PowerShell 续行展示；由 q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。')
+add(p, 'code', 'python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `\n  --models SeasonalNaive AutoRidge --h 96 --step 96 --context 672 `\n  --season-length 96 --num-samples 3 --top-k 2 `\n  --plot --plot-windows 1 --plot-seed 42 --plot-context 96 `\n  --output <作业目录>/coursework/q1/results')
+para(p, '命令按 PowerShell 续行展示；由 coursework/q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。')
 sub(p, '3. 搜索记录及最优配置')
 table(p, ['试验编号（从 0 开始）', '训练内滚动 MAE', '是否采用'], [
     ['0', '0.2238749544', '否'], ['1', 'inf（无效得分）', '否'], ['2', '0.2136698768', '是'],
@@ -162,18 +163,18 @@ para(p, '本实验将每 15 分钟记录一次的光伏功率视为离散时间�
 heading(p, '七、结论与材料说明')
 para(p, f'本次完成了指定 station00.csv 上 SeasonalNaive 与 AutoRidge 的滚动评测复现。AutoRidge 在验证集排名第一，在 32 个测试窗口上的 MAE 为 {metrics.loc["AutoRidge", "test_mae"]:.6f}，相对 SeasonalNaive 降低约 {improve_mae:.2f}%。结果表明，当前数据划分下，经过训练内搜索的滞后岭回归优于直接复制上一日的基线；结论限定于本次实验设置。')
 table(p, ['材料', '位置与用途'], [
-    ['本题实验入口', 'q1/run_experiment.py：调用官方示例并自动核验、保存证据'],
-    ['核验程序', 'q1/check_results.py：复算指标、核对窗口并作图'],
-    ['运行说明与依赖', 'q1/README.md；q1/requirements.txt'],
-    ['指标与逐点预测', 'q1/results/q1_metrics.csv；validation_*.csv；test_comparison_forecasts.csv'],
-    ['调参与环境证据', 'q1/results/selection.json、environment.json、run.log'],
-    ['报告与绘图数据', 'q1/report/；q1/results/q1_plot_data.csv'],
+    ['本题实验入口', 'coursework/q1/run_experiment.py：调用官方示例并自动核验、保存证据'],
+    ['核验程序', 'coursework/q1/check_results.py：复算指标、核对窗口并作图'],
+    ['运行说明与依赖', 'coursework/q1/README.md；coursework/q1/requirements.txt'],
+    ['指标与逐点预测', 'coursework/q1/results/q1_metrics.csv；validation_*.csv；test_comparison_forecasts.csv'],
+    ['调参与环境证据', 'coursework/q1/results/selection.json、environment.json、run.log'],
+    ['报告与绘图数据', 'coursework/q1/report/；coursework/q1/results/q1_plot_data.csv'],
 ], [108, 319])
-para(p, '在小组仓库根目录执行 python q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。')
+para(p, '在小组仓库根目录执行 python coursework/q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python coursework/q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。')
 para(p, '**本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。第一题负责人：陆亦帆（2353549）。')
 heading(p, '参考资料')
 para(p, '[1] SLAI-wanxiang-automl 项目团队. 明月·万象 Wanxiang [软件]. 提交版本 065315cc5542dcdc6963332a47c5f21e691dbae8. https://github.com/SLAI-wanxiang-automl/Wanxiang. 本文复用其数据加载、模型适配器和滚动评测实现。')
-para(p, '[2] 本次复现实验原始记录. q1/results/run.log、selection.json、environment.json 及逐点预测 CSV. 运行日期：2026-12-21。')
+para(p, '[2] 本次复现实验原始记录. coursework/q1/results/run.log、selection.json、environment.json 及逐点预测 CSV. 运行日期：2026-12-21。')
 para(p, '[3] 《随机过程期末作业》课程说明，第一题“复现 Agentic Workflow”。本报告范围与评价要求据此确定。')
 
 # The same content blocks generate both deliverables.

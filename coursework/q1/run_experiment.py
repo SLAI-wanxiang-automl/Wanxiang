@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import importlib.metadata as metadata
 import json
@@ -12,7 +13,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-REPOSITORY_ROOT = HERE.parent
+REPOSITORY_ROOT = HERE.parents[1]
 PROJECT = REPOSITORY_ROOT / "packages/energy-expert"
 SOURCE_COMMIT = "065315cc5542dcdc6963332a47c5f21e691dbae8"
 
@@ -22,6 +23,23 @@ def current_commit():
         ["git", "-c", "safe.directory=" + REPOSITORY_ROOT.as_posix(), "rev-parse", "HEAD"],
         cwd=REPOSITORY_ROOT, text=True,
     ).strip()
+
+
+def q1_code_provenance():
+    """Identify committed Q1 code separately from the reproduced upstream version."""
+    names = ("run_experiment.py", "check_results.py", "requirements.txt")
+    paths = [(HERE / name).relative_to(REPOSITORY_ROOT).as_posix() for name in names]
+    status = subprocess.check_output(
+        ["git", "-c", "safe.directory=" + REPOSITORY_ROOT.as_posix(),
+         "status", "--porcelain", "--", *paths],
+        cwd=REPOSITORY_ROOT, text=True,
+    ).strip()
+    return dict(
+        q1_commit=current_commit(), q1_code_worktree_dirty=bool(status),
+        q1_code_worktree_status=status,
+        q1_code_sha256={name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in names},
+        q1_commit_note="Q1 code commit at run start; result files are committed after the run. Check worktree status and file hashes for local edits.",
+    )
 
 
 def main():
@@ -49,13 +67,15 @@ def main():
         "optuna", "utilsforecast", "matplotlib", "numba", "coreforecast", "pyarrow",
     )}
     evidence = dict(
-        commit=current_commit(), source_commit=SOURCE_COMMIT,
+        commit=SOURCE_COMMIT, git_commit=SOURCE_COMMIT, source_commit=SOURCE_COMMIT,
+        **q1_code_provenance(),
+        run_started_at=datetime.now(timezone.utc).isoformat(),
         group_repository="https://github.com/xiong504/Wanxiang",
         group_branch="1-q1-workflow-reproduction", python=sys.version, platform=platform.platform(),
         data_sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest(),
         command=command, cwd=str(PROJECT), environment=controlled, packages=packages,
         seeds=dict(mlforecast_default_TPESampler=0, plot_seed=42, PYTHONHASHSEED=0),
-        installation="Minimal Q1 dependency set; exact versions in q1/requirements.txt; not full uv.lock environment",
+        installation="Minimal Q1 dependency set; exact versions in coursework/q1/requirements.txt; not full uv.lock environment",
     )
     (output / "environment.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
     with (output / "run.log").open("w", encoding="utf-8") as log:
