@@ -1,0 +1,158 @@
+{
+  "commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "git_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "source_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "q1_commit": "120f2d2f47b8eab49d54a6762ae74a1fe5369222",
+  "q1_code_worktree_dirty": false,
+  "q1_code_worktree_status": "",
+  "q1_code_sha256": {
+    "run_experiment.py": "28e8324a98e52c33112880d47759c754abbab1d9684126bd0bf13131d3c8c021",
+    "check_results.py": "86f882435da53becd89c44e96368a976e05d435e24749bcab2f4226246f9d42a",
+    "requirements.txt": "2958bb4308604b0ca542a11beabcdf7618340f9b276689f889babe50dc7b922d"
+  },
+  "q1_commit_note": "Q1 code commit at run start; result files are committed after the run. Check worktree status and file hashes for local edits.",
+  "run_started_at": "2026-12-21T15:01:21.783670+00:00",
+  "group_repository": "https://github.com/xiong504/Wanxiang",
+  "group_branch": "1-q1-workflow-reproduction",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "data_sha256": "d2bbc9f43c657d311df92b47b9d022679be9e47a8937dd7ab18d76e50cf47235",
+  "command": [
+    "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\.venv-q1\\Scripts\\python.exe",
+    "examples/pvod_models_pipeline.py",
+    "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\packages\\energy-expert\\dataset\\PVOD\\station00.csv",
+    "--models",
+    "SeasonalNaive",
+    "AutoRidge",
+    "--h",
+    "96",
+    "--step",
+    "96",
+    "--context",
+    "672",
+    "--season-length",
+    "96",
+    "--num-samples",
+    "3",
+    "--top-k",
+    "2",
+    "--plot",
+    "--plot-windows",
+    "1",
+    "--plot-seed",
+    "42",
+    "--plot-context",
+    "96",
+    "--output",
+    "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\coursework\\q1\\results"
+  ],
+  "cwd": "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\packages\\energy-expert",
+  "environment": {
+    "PYTHONPATH": "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\packages\\energy-expert",
+    "PYTHONUTF8": "1",
+    "MPLBACKEND": "Agg",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "packages": {
+    "numpy": "1.26.2",
+    "pandas": "2.3.1",
+    "scikit-learn": "1.7.1",
+    "scipy": "1.15.3",
+    "statsforecast": "2.0.3",
+    "mlforecast": "1.0.2",
+    "optuna": "4.5.0",
+    "utilsforecast": "0.2.15",
+    "matplotlib": "3.10.5",
+    "numba": "0.59.1",
+    "coreforecast": "0.0.20",
+    "pyarrow": "21.0.0"
+  },
+  "seeds": {
+    "mlforecast_default_TPESampler": 0,
+    "plot_seed": 42,
+    "PYTHONHASHSEED": 0
+  },
+  "installation": "Minimal Q1 dependency set; exact versions in coursework/q1/requirements.txt; not full uv.lock environment",
+  "data_rows_original": 28896,
+  "data_rows_after_cleaning": 15802,
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "inner_windows": 91,
+  "h": 96,
+  "step": 96,
+  "season_length": 96,
+  "context": 672,
+  "num_samples": 3,
+  "inner_min_history_policy": "official automatic minimum (672 points for these candidates)",
+  "bounds": null,
+  "top_k": 2,
+  "validation_winner": "AutoRidge",
+  "model_parameters": {
+    "SeasonalNaive": {
+      "params": {
+        "name": "SeasonalNaive",
+        "params": {
+          "season_length": 96
+        },
+        "per_series_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 192,
+        "context_length": null,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    },
+    "AutoRidge": {
+      "params": {
+        "model_params": {
+          "fit_intercept": false,
+          "alpha": 4.562047171833269
+        },
+        "mlf_init_params": {
+          "lags": [
+            96
+          ],
+          "target_transforms": [
+            "<mlforecast.target_transforms.Differences object at 0x000002CA2FBDB4D0>",
+            "<mlforecast.target_transforms.LocalStandardScaler object at 0x000002CA291A2B50>"
+          ],
+          "lag_transforms": null,
+          "date_features": null,
+          "num_threads": 1
+        },
+        "mlf_fit_params": {}
+      },
+      "capabilities": {
+        "uses_historical_covariates": false,
+        "uses_future_covariates": false,
+        "requires_future_covariates_in_history": false,
+        "required_future_covariate_cols": [],
+        "min_history": 2,
+        "context_length": 672,
+        "tuning_mode": "fixed",
+        "update_mode": "frozen",
+        "supported_update_modes": [
+          "frozen"
+        ]
+      }
+    }
+  },
+  "test_windows_per_model": 32,
+  "q2_comparison": "Q2 uses min_train_size=7000 and nonnegative clipping; Q1 retains official quickstart defaults."
+}
