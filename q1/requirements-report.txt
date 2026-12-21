@@ -1,0 +1,3 @@
+# Reporting only; experiment dependencies are pinned separately.
+-r requirements.txt
+reportlab==5.0.0

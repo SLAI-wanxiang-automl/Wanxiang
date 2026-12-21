@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "models": [
+    "SeasonalNaive",
+    "AutoRidge"
+  ],
+  "checks": [
+    "32 complete test windows per model, 96 finite values per window",
+    "same timestamps and truth across models",
+    "all target times after origin",
+    "validation MAE and test MAE/RMSE recomputed from saved forecasts"
+  ],
+  "plot_origin": "2019-05-13 17:30:00"
+}
