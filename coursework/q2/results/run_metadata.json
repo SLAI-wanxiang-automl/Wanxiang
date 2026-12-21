@@ -1,0 +1,86 @@
+{
+  "author": "2453743 周昕毅",
+  "git_commit": "78083c87f33a54e88d83261b6c525cda0dd4af5e",
+  "python_version": "3.10.6",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "data_rows_after_cleaning": 15802,
+  "data_start": "2018-12-31T01:30:00",
+  "data_end": "2019-06-13T15:45:00",
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "inner_windows": 25,
+  "h": 96,
+  "step": 96,
+  "season_length": 96,
+  "num_samples": 3,
+  "inner_min_history": 7000,
+  "scenario_rule": "按每个测试窗口 nwp_globalirrad 相对五点中心滑动均值的平均偏差，再除以窗口峰值；阈值取验证窗口波动分数中位数，测试窗口不高于该阈值记为 stable，否则为 variable",
+  "validation_roughness_median_threshold": 0.004621436539797796,
+  "highest_error_window_origin": "2019-06-06T17:30:00",
+  "validation_winner": "DirectRidgeNWP",
+  "robustness_rule": "按同一测试窗口配对比较 MAE；双侧符号翻转置换检验固定随机种子 2453743、重复 20000 次，另报告差值 10% 双侧缩尾均值",
+  "model_parameters": {
+    "SeasonalNaive": {
+      "name": "SeasonalNaive",
+      "params": {
+        "season_length": 96
+      },
+      "per_series_params": {}
+    },
+    "AutoRidge": {
+      "model_params": {
+        "fit_intercept": false,
+        "alpha": 4.562047171833269
+      },
+      "mlf_init_params": {
+        "lags": [
+          96
+        ],
+        "target_transforms": [
+          "mlforecast.target_transforms.Differences",
+          "mlforecast.target_transforms.LocalStandardScaler"
+        ],
+        "lag_transforms": null,
+        "date_features": null,
+        "num_threads": 1
+      },
+      "mlf_fit_params": {}
+    },
+    "DirectRidgeNWP": {
+      "historical_covariate_cols": [
+        "lmd_totalirrad",
+        "lmd_diffuseirrad",
+        "lmd_temperature",
+        "lmd_windspeed"
+      ],
+      "future_covariate_cols": [
+        "nwp_globalirrad",
+        "nwp_directirrad",
+        "nwp_temperature",
+        "nwp_humidity",
+        "nwp_windspeed"
+      ],
+      "lags": 4,
+      "context_length": 672,
+      "alpha": 1.0,
+      "lower_bound": 0.0,
+      "upper_bound": null
+    }
+  },
+  "packages": {
+    "eneygyexpert": "0.1.0",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "matplotlib": "3.10.6",
+    "statsforecast": "2.0.2",
+    "mlforecast": "1.0.2",
+    "optuna": "4.5.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3"
+  }
+}
