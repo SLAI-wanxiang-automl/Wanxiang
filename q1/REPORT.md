@@ -4,7 +4,7 @@
 
 **实验对象：** PVOD station00；SeasonalNaive 与 AutoRidge。
 
-**小组信息：** GitHub 账号 xiong504；小组 Fork 仓库 https://github.com/xiong504/Wanxiang；第一题分支 1-q1-workflow-reproduction。成员姓名与学号由本人补充。
+**小组信息：** GitHub 账号 xiong504；小组 Fork 仓库 https://github.com/xiong504/Wanxiang；第一题分支 1-q1-workflow-reproduction。第一题负责人：陆亦帆，学号 2353549。
 
 ## 一、实验目的与问题描述
 
@@ -160,7 +160,7 @@ AutoRidge 按验证 MAE 排名第一，测试集 MAE 相对 SeasonalNaive 降低
 
 在小组仓库根目录执行 python q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。
 
-**本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。成员姓名、学号与具体贡献由小组据实填写。
+**本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。第一题负责人：陆亦帆（2353549）。
 
 ## 参考资料
 

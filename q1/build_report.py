@@ -77,7 +77,7 @@ p = page()
 add(p, 'title', '《随机过程》期末作业实验报告')
 add(p, 'subtitle', '第一题：Agentic Workflow 复现')
 para(p, '**实验对象：** PVOD station00；SeasonalNaive 与 AutoRidge。')
-para(p, '**小组信息：** GitHub 账号 xiong504；小组 Fork 仓库 https://github.com/xiong504/Wanxiang；第一题分支 1-q1-workflow-reproduction。成员姓名与学号由本人补充。')
+para(p, '**小组信息：** GitHub 账号 xiong504；小组 Fork 仓库 https://github.com/xiong504/Wanxiang；第一题分支 1-q1-workflow-reproduction。第一题负责人：陆亦帆，学号 2353549。')
 heading(p, '一、实验目的与问题描述')
 para(p, '光伏功率随时间变化，可将固定间隔记录的功率序列视为离散时间随机过程的一条样本路径。本实验依据明月·万象项目路线 B，复现历史功率驱动的滚动预测流程，比较季节性朴素预测与自动调参岭回归，重点核对预测信息边界、训练内调参、验证选型与测试评估之间的关系。')
 para(p, '设 Y(t) 为第 t 个采样点的功率，采样间隔为 15 分钟。在预测起点 t 一次性给出未来 96 点预测，即未来 24 小时的功率曲线。每次预测结束后，起点向前移动 96 点。本题复现的是连续 24 小时窗口，窗口不必从零点开始。')
@@ -170,7 +170,7 @@ table(p, ['材料', '位置与用途'], [
     ['报告与绘图数据', 'q1/report/；q1/results/q1_plot_data.csv'],
 ], [108, 319])
 para(p, '在小组仓库根目录执行 python q1/run_experiment.py 即可复现实验并自动核验；脚本不依赖终端当前目录推断仓库位置。新机器需先按 README 安装依赖。报告可由 python q1/build_report.py 重新生成，生成器另需 reportlab 与中文字体。')
-para(p, '**本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。成员姓名、学号与具体贡献由小组据实填写。')
+para(p, '**本部分工作记录：** 数据质量核对，官方评测流程复现，运行配置与调参结果记录，指标核验、图表绘制及第一题报告整理。第一题沿用官方默认的 91 个内层窗口、不附加非负截断；第二题采用初始历史 7000 点和非负截断，比较两题结果时应保留此设置差异。第一题负责人：陆亦帆（2353549）。')
 heading(p, '参考资料')
 para(p, '[1] SLAI-wanxiang-automl 项目团队. 明月·万象 Wanxiang [软件]. 提交版本 065315cc5542dcdc6963332a47c5f21e691dbae8. https://github.com/SLAI-wanxiang-automl/Wanxiang. 本文复用其数据加载、模型适配器和滚动评测实现。')
 para(p, '[2] 本次复现实验原始记录. q1/results/run.log、selection.json、environment.json 及逐点预测 CSV. 运行日期：2026-12-21。')
@@ -251,7 +251,7 @@ def footer(canvas, doc):
 pdf_path = PDF_DIR / ('REPORT.pdf' if REPOSITORY_LAYOUT else TITLE + '.pdf')
 doc = SimpleDocTemplate(str(pdf_path), pagesize=A4, leftMargin=57, rightMargin=57,
                         topMargin=43, bottomMargin=48, title=TITLE,
-                        author='', subject='SeasonalNaive 与 AutoRidge 滚动评测复现')
+                        author='陆亦帆（2353549）', subject='SeasonalNaive 与 AutoRidge 滚动评测复现')
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print(pdf_path)
 print(markdown_path)

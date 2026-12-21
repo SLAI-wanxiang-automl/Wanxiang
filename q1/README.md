@@ -1,6 +1,6 @@
 # 第一题：Agentic Workflow 工作流复现
 
-负责人：第一题成员（姓名、学号待补）。
+负责人：陆亦帆（学号：2353549）。
 
 小组账号：`xiong504`；小组仓库：https://github.com/xiong504/Wanxiang
 所属分支：`1-q1-workflow-reproduction`。
@@ -80,4 +80,4 @@ python -m pip install -r q1/requirements-report.txt
 python q1/build_report.py
 ```
 
-生成器读取本目录已保存的结果，写入 `q1/REPORT.md`、`q1/report/REPORT.pdf` 及图表，不会再次训练模型。实际成员姓名、学号及个人贡献仍由小组填写。
+生成器读取本目录已保存的结果，写入 `q1/REPORT.md`、`q1/report/REPORT.pdf` 及图表，不会再次训练模型。第一题负责人为陆亦帆（2353549）。

@@ -1,7 +1,7 @@
 # Q1: Agentic Workflow reproduction
 
 Group repository: https://github.com/xiong504/Wanxiang
-Branch: `1-q1-workflow-reproduction`. The Q1 member's name and student ID remain to be filled in.
+Branch: `1-q1-workflow-reproduction`. Q1 author: 陆亦帆 (student ID: 2353549).
 
 This directory follows Q2's `README.md`, `REPORT.md`, `run_experiment.py` and `results/` layout. Read [REPORT.md](REPORT.md) or [REPORT.pdf](report/REPORT.pdf) for the full report.
 
