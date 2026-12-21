@@ -76,10 +76,11 @@ MAE 是主要选择指标，RMSE 用于观察较大偏差的影响。两者在�
 
 ### 1. 代码版本与依赖
 
-使用官方路线 B 的 packages/energy-expert/examples/pvod_models_pipeline.py，保持其模型实现和评测程序不变。项目提交号为：
+使用官方路线 B 的 packages/energy-expert/examples/pvod_models_pipeline.py，保持其模型实现和评测程序不变。官方源版本为：
 
 ```text
-065315cc5542dcdc6963332a47c5f21e691dbae8
+source_commit=065315cc5542dcdc6963332a47c5f21e691dbae8
+q1_commit=120f2d2f47b8; code_worktree_dirty=False
 ```
 
 | 项目 | 本次实际配置 | 项目 | 版本 |
@@ -90,7 +91,7 @@ MAE 是主要选择指标，RMSE 用于观察较大偏差的影响。两者在�
 | statsforecast | 2.0.3 | mlforecast | 1.0.2 |
 | optuna | 4.5.0 | utilsforecast | 0.2.15 |
 
-运行于 Windows CPU，数值计算采用单线程。本机使用复用既有科学计算包的 Python 3.11 虚拟环境，安装所需依赖，未执行完整 uv.lock 同步。精确版本见 coursework/q1/requirements.txt 和 results/environment.json。本次复现指定数值评测，不需要 LLM API。
+运行于 Windows CPU，Python 3.11 虚拟环境，单线程。按 coursework/q1/requirements.txt 锁定版本复现，未使用 uv.lock。结论限定于本次依赖环境；与 Q2 比较时保留依赖及评测设置差异，未验证跨版本数值等价。不需要 LLM API。
 
 ### 2. 官方运行命令与随机性控制
 
@@ -104,7 +105,7 @@ python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `
   --output <作业目录>/coursework/q1/results
 ```
 
-命令按 PowerShell 续行展示；由 coursework/q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。
+由 coursework/q1/run_experiment.py 调用并核验，日志为 run.log。搜索 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0；OMP、MKL、OpenBLAS 均为单线程。完整提交号、代码哈希见 environment.json，结果在运行后提交。
 
 ### 3. 搜索记录及最优配置
 
@@ -114,7 +115,7 @@ python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `
 | 1 | inf（无效得分） | 否 |
 | 2 | 0.2136698768 | 是 |
 
-最优配置：alpha=4.562047171833269，fit_intercept=False，lags=[96]；目标依次经过 Differences([1,96]) 与 LocalStandardScaler()，未附加日历特征或滞后变换。变换细节由日志配置索引及 MLForecast 1.0.2 搜索空间核对。保留了返回 inf 的试验记录，最终选择以有限训练内误差为依据；训练内得分与验证、测试误差来自不同时间段，不作同样本比较。
+最优配置：alpha=4.562047171833269，fit_intercept=False，lags=[96]；依次进行 Differences([1,96]) 与 LocalStandardScaler()，无日历特征或滞后变换，已与 MLForecast 1.0.2 搜索空间核对。保留 inf 试验，以有限训练内误差选参；内层得分与验证、测试误差来自不同时间段。
 
 ## 五、实验结果与功率对比
 

@@ -31,8 +31,8 @@
               96
             ],
             "target_transforms": [
-              "<mlforecast.target_transforms.Differences object at 0x000001813C93C450>",
-              "<mlforecast.target_transforms.LocalStandardScaler object at 0x000001813C93C850>"
+              "<mlforecast.target_transforms.Differences object at 0x000002CA2FB08610>",
+              "<mlforecast.target_transforms.LocalStandardScaler object at 0x000002CA2FB0BA10>"
             ],
             "lag_transforms": null,
             "date_features": null,
@@ -82,8 +82,8 @@
             96
           ],
           "target_transforms": [
-            "<mlforecast.target_transforms.Differences object at 0x000001813EB15210>",
-            "<mlforecast.target_transforms.LocalStandardScaler object at 0x000001813D3F9810>"
+            "<mlforecast.target_transforms.Differences object at 0x000002CA2FBDB4D0>",
+            "<mlforecast.target_transforms.LocalStandardScaler object at 0x000002CA291A2B50>"
           ],
           "lag_transforms": null,
           "date_features": null,

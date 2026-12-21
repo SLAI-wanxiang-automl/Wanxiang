@@ -1,6 +1,17 @@
 {
   "commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "git_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
   "source_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "q1_commit": "120f2d2f47b8eab49d54a6762ae74a1fe5369222",
+  "q1_code_worktree_dirty": false,
+  "q1_code_worktree_status": "",
+  "q1_code_sha256": {
+    "run_experiment.py": "28e8324a98e52c33112880d47759c754abbab1d9684126bd0bf13131d3c8c021",
+    "check_results.py": "86f882435da53becd89c44e96368a976e05d435e24749bcab2f4226246f9d42a",
+    "requirements.txt": "2958bb4308604b0ca542a11beabcdf7618340f9b276689f889babe50dc7b922d"
+  },
+  "q1_commit_note": "Q1 code commit at run start; result files are committed after the run. Check worktree status and file hashes for local edits.",
+  "run_started_at": "2026-12-21T15:01:21.783670+00:00",
   "group_repository": "https://github.com/xiong504/Wanxiang",
   "group_branch": "1-q1-workflow-reproduction",
   "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
@@ -33,7 +44,7 @@
     "--plot-context",
     "96",
     "--output",
-    "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\q1\\results"
+    "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\coursework\\q1\\results"
   ],
   "cwd": "C:\\Users\\陆亦帆\\Desktop\\随机过程\\期末\\Wanxiang\\packages\\energy-expert",
   "environment": {
@@ -64,5 +75,5 @@
     "plot_seed": 42,
     "PYTHONHASHSEED": 0
   },
-  "installation": "Minimal Q1 dependency set; exact versions in q1/requirements.txt; not full uv.lock environment"
+  "installation": "Minimal Q1 dependency set; exact versions in coursework/q1/requirements.txt; not full uv.lock environment"
 }

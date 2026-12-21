@@ -1,7 +1,7 @@
-[I 2026-12-21 19:48:58,433] A new study created in memory with name: no-name-28c34055-0790-4b67-85d9-518e2c705efb
-[I 2026-12-21 19:49:09,312] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:49:09,313] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633831, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
-[I 2026-12-21 19:49:20,129] Trial 2 finished with value: 0.21366987683227473 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227473.
+[I 2026-12-21 23:01:29,844] A new study created in memory with name: no-name-cfdfa437-255d-4d75-b9d4-11e1059e91ca
+[I 2026-12-21 23:01:44,522] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-21 23:01:44,524] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633831, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-21 23:02:00,534] Trial 2 finished with value: 0.21366987683227473 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227473.
 Test comparison:
            model       weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
        AutoRidge              frozen         32           3072 0.350358 0.697265   1.178954
@@ -17,4 +17,4 @@ Selected: ['AutoRidge', 'SeasonalNaive']
 Ensemble weights: {'AutoRidge': 0.5044054244939632, 'SeasonalNaive': 0.4955945755060368}
     model weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
 AutoRidge        frozen         32           3072 0.350358 0.697265   1.178954
-Reports: C:\Users\陆亦帆\Desktop\随机过程\期末\Wanxiang\q1\results
+Reports: C:\Users\陆亦帆\Desktop\随机过程\期末\Wanxiang\coursework\q1\results

@@ -119,7 +119,7 @@ p = page()
 heading(p, '四、运行环境、参数与复现记录')
 sub(p, '1. 代码版本与依赖')
 para(p, '使用官方路线 B 的 packages/energy-expert/examples/pvod_models_pipeline.py，保持其模型实现和评测程序不变。官方源版本为：')
-add(p, 'code', environment['source_commit'])
+add(p, 'code', 'source_commit=' + environment['source_commit'] + '\nq1_commit=' + environment['q1_commit'][:12] + '; code_worktree_dirty=' + str(environment['q1_code_worktree_dirty']))
 table(p, ['项目', '本次实际配置', '项目', '版本'], [
     ['Python', '3.11.9', 'matplotlib', '3.10.5'],
     ['numpy', '1.26.2', 'pandas', '2.3.1'],
@@ -128,16 +128,15 @@ table(p, ['项目', '本次实际配置', '项目', '版本'], [
     ['optuna', '4.5.0', 'utilsforecast', '0.2.15'],
 ], [87, 145, 104, 91])
 para(p, '运行于 Windows CPU，Python 3.11 虚拟环境，单线程。按 coursework/q1/requirements.txt 锁定版本复现，未使用 uv.lock。结论限定于本次依赖环境；与 Q2 比较时保留依赖及评测设置差异，未验证跨版本数值等价。不需要 LLM API。')
-para(p, f'本次 Q1 代码提交：{environment["q1_commit"][:12]}；代码工作树未提交修改：{environment["q1_code_worktree_dirty"]}。完整提交号与代码哈希见 results/environment.json；结果在运行后提交。')
 sub(p, '2. 官方运行命令与随机性控制')
 para(p, '工作目录为 Wanxiang/packages/energy-expert；PYTHONPATH 指向该目录。官方运行命令如下，输出目录可改为本机绝对路径：')
 add(p, 'code', 'python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv `\n  --models SeasonalNaive AutoRidge --h 96 --step 96 --context 672 `\n  --season-length 96 --num-samples 3 --top-k 2 `\n  --plot --plot-windows 1 --plot-seed 42 --plot-context 96 `\n  --output <作业目录>/coursework/q1/results')
-para(p, '命令按 PowerShell 续行展示；由 coursework/q1/run_experiment.py 调用并自动核验，日志写入 run.log。沿用 MLForecast 1.0.2 默认 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0，OMP、MKL 和 OpenBLAS 线程均设为 1。')
+para(p, '由 coursework/q1/run_experiment.py 调用并核验，日志为 run.log。搜索 TPESampler(seed=0)，绘图 seed=42，PYTHONHASHSEED=0；OMP、MKL、OpenBLAS 均为单线程。完整提交号、代码哈希见 environment.json，结果在运行后提交。')
 sub(p, '3. 搜索记录及最优配置')
 table(p, ['试验编号（从 0 开始）', '训练内滚动 MAE', '是否采用'], [
     ['0', '0.2238749544', '否'], ['1', 'inf（无效得分）', '否'], ['2', '0.2136698768', '是'],
 ], [154, 155, 118])
-para(p, '最优配置：alpha=4.562047171833269，fit_intercept=False，lags=[96]；目标依次经过 Differences([1,96]) 与 LocalStandardScaler()，未附加日历特征或滞后变换。变换细节由日志配置索引及 MLForecast 1.0.2 搜索空间核对。保留了返回 inf 的试验记录，最终选择以有限训练内误差为依据；训练内得分与验证、测试误差来自不同时间段，不作同样本比较。')
+para(p, '最优配置：alpha=4.562047171833269，fit_intercept=False，lags=[96]；依次进行 Differences([1,96]) 与 LocalStandardScaler()，无日历特征或滞后变换，已与 MLForecast 1.0.2 搜索空间核对。保留 inf 试验，以有限训练内误差选参；内层得分与验证、测试误差来自不同时间段。')
 
 p = page()
 heading(p, '五、实验结果与功率对比')
