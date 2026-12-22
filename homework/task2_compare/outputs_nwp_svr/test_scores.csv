@@ -1,0 +1,2 @@
+model,weight_policy,n_origins,n_predictions,mae,rmse,mean_mase
+NWPSVR,frozen,32,3072,0.2599987895572046,0.50451591289809,0.8746803195639471

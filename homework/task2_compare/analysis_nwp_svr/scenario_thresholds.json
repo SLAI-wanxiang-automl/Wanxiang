@@ -1,0 +1,9 @@
+[
+  {
+    "unique_id": "PVOD",
+    "threshold": 0.07718307468499574,
+    "training_window_count": 97,
+    "train_end": "2019-04-08 19:30:00",
+    "rule": "training-window median of normalized L1 NWP irradiance change"
+  }
+]

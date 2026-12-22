@@ -1,0 +1,108 @@
+{
+  "methods": [
+    "SeasonalNaive",
+    "AutoRidge",
+    "NWPSVR"
+  ],
+  "settings": {
+    "h": 96,
+    "step": 96,
+    "context": 672,
+    "season_length": 96,
+    "num_samples": 3,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "seed": 42,
+    "svr_max_train_points": 2688
+  },
+  "repository_path": "C:\\Users\\17593\\Desktop\\随机过程\\task2\\Wanxiang",
+  "svr_candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.1,
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.1,
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    },
+    {
+      "C": 100.0,
+      "gamma": "scale",
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    },
+    {
+      "C": 100.0,
+      "gamma": 0.1,
+      "epsilon": 0.05,
+      "kernel": "rbf"
+    }
+  ],
+  "information_by_method": {
+    "SeasonalNaive": "Recent power cycle only",
+    "AutoRidge": "Historical power and native lag/target transforms only",
+    "NWPSVR": {
+      "nwp_columns": [
+        "nwp_globalirrad",
+        "nwp_directirrad",
+        "nwp_temperature",
+        "nwp_humidity"
+      ],
+      "time": [
+        "clock_sin",
+        "clock_cos"
+      ]
+    }
+  },
+  "svr_preprocessing": "Median imputation, X StandardScaler and y StandardScaler; fitted on each past training subset only.",
+  "svr_training_policy": "Use at most the most recent 2688 rows per series at each fit; shared regressor for all leads.",
+  "tuning_budget": {
+    "AutoRidge_native_trials": 3,
+    "SVR_fixed_candidates": 6
+  },
+  "seed_note": "Python/NumPy seed=42; native AutoRidge sampler uses library defaults. The SVR grid and regressor are deterministic.",
+  "postprocessing": "No additional clipping or correction for any method.",
+  "interpretation": "Compares complete forecasting routes, including different predictors and training sample policies; not an isolated estimator-only experiment.",
+  "nwp_availability": "Assumes NWP was available at forecast origin as in the course example; CSV does not provide forecast issue/version metadata for independent audit.",
+  "references": [
+    {
+      "authors": "R. De Leone; M. Pietrini; A. Giovannelli",
+      "year": 2015,
+      "title": "Photovoltaic energy production forecast using support vector regression",
+      "publication": "Neural Computing and Applications, 26, 1955-1962",
+      "doi": "10.1007/s00521-015-1842-y"
+    },
+    {
+      "authors": "H. T. Yang; C. M. Huang; Y. C. Huang; Y. S. Pai",
+      "year": 2014,
+      "title": "A weather-based hybrid method for 1-day ahead hourly forecasting of PV power output",
+      "publication": "IEEE Transactions on Sustainable Energy, 5(3), 917-926",
+      "doi": "10.1109/TSTE.2014.2313600"
+    },
+    {
+      "authors": "D. Markovics; M. J. Mayer",
+      "year": 2022,
+      "title": "Comparison of machine learning methods for photovoltaic power forecasting based on numerical weather prediction",
+      "publication": "Renewable and Sustainable Energy Reviews, 161, 112364",
+      "doi": "10.1016/j.rser.2022.112364"
+    }
+  ],
+  "scope": "Borrows NWP-to-power SVR modeling; does not reproduce nu-SVR, weather classification or fuzzy hybrid frameworks in full.",
+  "prior_exploration": "LightGBM and Elastic Net experiments were already inspected. Disclose this; test results are not an untouched confirmatory benchmark."
+}
