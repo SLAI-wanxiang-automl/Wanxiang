@@ -33,3 +33,11 @@ runs/
 asset_store/candidate/*
 asset_store/objects/*
 asset_store/trials/*
+
+# Homework temp files
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
