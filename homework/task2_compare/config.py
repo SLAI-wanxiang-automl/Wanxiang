@@ -37,23 +37,22 @@ def configure_source_paths(repo):
     sys.path.insert(0, str(package / 'examples'))
 
 
-REFERENCES = [
-    {
-        'authors': 'R. De Leone; M. Pietrini; A. Giovannelli', 'year': 2015,
-        'title': 'Photovoltaic energy production forecast using support vector regression',
-        'publication': 'Neural Computing and Applications, 26, 1955-1962',
-        'doi': '10.1007/s00521-015-1842-y',
-    },
-    {
-        'authors': 'H. T. Yang; C. M. Huang; Y. C. Huang; Y. S. Pai', 'year': 2014,
-        'title': 'A weather-based hybrid method for 1-day ahead hourly forecasting of PV power output',
-        'publication': 'IEEE Transactions on Sustainable Energy, 5(3), 917-926',
-        'doi': '10.1109/TSTE.2014.2313600',
-    },
-    {
-        'authors': 'D. Markovics; M. J. Mayer', 'year': 2022,
-        'title': 'Comparison of machine learning methods for photovoltaic power forecasting based on numerical weather prediction',
-        'publication': 'Renewable and Sustainable Energy Reviews, 161, 112364',
-        'doi': '10.1016/j.rser.2022.112364',
-    },
-]
+
+
+def load_pvod(repo):
+    """Deduplicate and retain the last continuous segment via the original loader."""
+    from eneygyexpert.data import ForecastData
+    from pvod_split_pipeline import load_station
+
+    csv_path = repo / 'packages' / 'energy-expert' / 'dataset' / 'PVOD' / 'station00.csv'
+    frame = load_station(str(csv_path))
+    frame['unique_id'] = 'PVOD'
+    historical = tuple(c for c in frame if c.startswith('lmd_'))
+    future = tuple(c for c in frame if c.startswith('nwp_'))
+    return ForecastData(
+        frame,
+        '15min',
+        historical_covariate_cols=historical + future,
+        future_covariate_cols=future,
+        future_covariates=frame[['unique_id', 'ds', *future]] if future else None,
+    )

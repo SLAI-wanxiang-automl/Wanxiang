@@ -1,69 +1,64 @@
-# Task 2：SeasonalNaive、AutoRidge 与 NWP–SVR
+# Task 2：光伏预测方法比较
 
-## 文件结构
+实验报告见 [report.md](report.md)。代码和正式结果直接保存在本目录。
+
+## 文件
 
 ```text
-task2_compare/
-├── run_task2_nwp_svr.py     # 三模型实验入口
-├── analyze_task2.py         # 场景分析入口
-├── task2_config.py          # 路径、参数、模型名和文献
-├── task2_data.py            # 复用原仓库的数据加载与清洗
-├── task2_features.py        # SVR特征、缺失值处理与标准化
-├── task2_svr.py             # SVR训练内选参及冻结预测
-├── task2_models.py          # 三种模型的构建
-├── task2_reporting.py       # 实验结果保存
-├── task2_scenarios.py       # NWP变化场景划分
-├── task2_metrics.py         # 带浮点容差的负功率统计
-├── task2_plots.py           # 大误差案例绘图
-├── outputs_nwp_svr/         # 正式实验结果与逐点预测
-├── analysis_nwp_svr/        # 正式场景统计与案例图
-├── task2_report.md          # 第二题报告
-├── requirements-task2.txt   # 关键依赖固定版本
-├── environment.txt         # 实际环境依赖记录
-└── base_commit.txt          # 原仓库基础版本
+config.py       配置、数据加载
+model.py        三种方法、SVR特征及选参
+run.py          实验入口，只保存三个重点结果文件
+analysis.py     场景分析入口，只保存一张表和一张图
+report.md       方法、真实结果、误差分析和文献
+requirements.txt  关键依赖版本
+base_commit.txt   原仓库基础版本
+outputs/
+    scores.csv       三模型验证/测试MAE、RMSE，split列区分阶段
+    predictions.csv  三模型测试逐点预测与真实值，共9216行
+    settings.json    时间划分、实验参数、选中模型及参数
+analysis/
+    scores.csv       两种场景和总体指标、阈值、负功率诊断
+    case.png         大误差窗口的功率及气象对照图
 ```
 
-数据位于仓库已有的 `packages/energy-expert/dataset/PVOD/station00.csv`，不重复复制。
+原始数据使用仓库已有的 `packages/energy-expert/dataset/PVOD/station00.csv`，不重复复制。临时表格、重复单模型结果、集成结果、逐步长表和单独的案例CSV均不再导出。
 
-## 环境
+## 安装和运行
 
-使用 Python 3.10。在本目录安装原项目及关键依赖：
+使用Python 3.10，在 `homework/task2_compare` 执行：
 
 ```bat
-python -m pip install -e ../../packages/energy-expert -r requirements-task2.txt
+python -m pip install -e ../../packages/energy-expert -r requirements.txt
 ```
 
-`requirements-task2.txt`固定关键运行包版本，不是完整传递依赖锁文件。`environment.txt`保留本次实际环境记录，其中的本机editable项目路径不适合作为跨机器安装路径直接复用。
+`requirements.txt`固定关键依赖版本，不是完整传递依赖锁文件。
 
-## 复现实验
-
-在本目录执行：
+首次训练（输出目录须为空）：
 
 ```bat
-python run_task2_nwp_svr.py --output outputs_nwp_svr_reproduction
-python analyze_task2.py --input outputs_nwp_svr_reproduction/test_comparison_forecasts.csv --output analysis_nwp_svr_reproduction
+python run.py
+python analysis.py
 ```
 
-默认训练输出目录为 `outputs_nwp_svr`，其中已经保存正式结果；训练入口拒绝覆盖非空目录，因此复现命令使用新的目录。若只需重新分析现有预测，不必训练：
+当前正式结果已存在，无需为查看结果再次训练。仅重算已有预测的场景统计和图表：
 
 ```bat
-python analyze_task2.py --input outputs_nwp_svr/test_comparison_forecasts.csv --output analysis_nwp_svr_reproduction
+python analysis.py --overwrite
 ```
 
-所有相对路径以当前终端目录为准，入口会自行定位原仓库源码，不需要手动设置 `PYTHONPATH`。
+训练默认写入 `outputs`，拒绝覆盖非空目录；分析默认读取 `outputs/predictions.csv` 和同目录 `settings.json`，写入 `analysis`。可用 `--input`、`--output` 指定路径。所有相对路径以当前终端目录为准，无需设置 `PYTHONPATH`。
 
-## 实验设置
+## 评测设置
 
-- 原仓库清洗，60%/20%/20%按时间切分；每次预测96点、起点推进96点；训练内选参，验证排名，测试报告。
-- SeasonalNaive和AutoRidge沿用原有实现，只使用历史功率。AutoRidge原生搜索3次。
-- NWP–SVR使用总/直接辐照度、温度和湿度预报，以及目标时刻的日内sin/cos编码，不使用未来实测气象。
-- SVR固定6组候选：C为1、10、100；gamma为scale、0.1；epsilon为标准化目标单位的0.05。每组使用相同的91个训练内滚动窗口。
-- 每次SVR拟合最多使用该起点以前最近2688点（28天），各次缺失值处理和输入/目标标准化仅在相应训练子集拟合。验证、测试区间内模型冻结，不在预测日更新。
-- `--num-samples`只控制AutoRidge试验次数；SVR候选在 `task2_config.py` 中固定。
-- Python/NumPy种子42；原生AutoRidge使用本机库默认采样器，SVR使用确定的网格。
-- 方案间的输入、训练样本上限和搜索预算不同，不能把结果差异只归因于算法。按作业示例假定NWP在起点已可用，CSV未提供预报发布时间信息供独立审核。
+复用原路线B的清洗和 `train_validation_test`，清洗后15802点，60/20/20按时间切分，预测长度96点、起点步长96点。每种方法评估32个完整测试窗口、3072点。验证排名和测试指标见 `outputs/scores.csv`。
 
-## 正式结果
+- SeasonalNaive：前一天同刻功率；AutoRidge：原仓库历史功率线性预测，原生搜索3次。
+- NWP–SVR：总/直接辐照度、温度、湿度预报和日内sin/cos，RBF核。固定6组候选C=1/10/100、gamma=scale/0.1、epsilon=0.05（标准化目标单位），使用91个训练内窗口选参。
+- 每次SVR拟合最多用起点以前2688点（28天）；缺失值处理、输入/目标标准化只在对应训练子集拟合，验证/测试区间内模型冻结。
+- Python/NumPy种子42；AutoRidge使用所装库默认采样器。`--num-samples`只控制AutoRidge试验数，SVR候选见 `config.py`。
+- 三方案输入、训练样本上限和搜索预算不同，比较的是完整方案，不能仅归因于算法。NWP的起点可用性依照作业假设，CSV没有发布时间供独立审核。
+
+## 主要结果与分析规则
 
 | 方法 | 测试MAE | 测试RMSE |
 | --- | ---: | ---: |
@@ -71,18 +66,16 @@ python analyze_task2.py --input outputs_nwp_svr/test_comparison_forecasts.csv --
 | AutoRidge | 0.350358 | 0.697265 |
 | NWP–SVR | 0.259999 | 0.504516 |
 
-每模型32个完整测试窗口、3072点。指标沿用源功率单位，不标作容量归一化百分比。完整方法、场景表、案例解释和文献见 `task2_report.md`。
+指标沿用源功率单位，不是容量归一化百分比。三种方法预测值保持原样，没有额外截断。
 
-## 场景与负功率统计
-
-主场景按相邻96点窗口的预报总辐照度变化划分：
+主场景按相邻两个96点窗口的预报辐照度变化程度分组：
 
 ```text
 change = sum(abs(next96_nwp - previous96_nwp)) / max(sum(abs(previous96_nwp)), 1)
 ```
 
-阈值只由训练区间97个窗口的中位数确定，为0.07718307468499574。测试中预报变化较小12个窗口，较大20个；它们不是晴/阴标签。实测气象仅用于案例的事后诊断。
+阈值是训练区间97个窗口的中位数0.07718307468499574，测试变化较小12窗口、较大20窗口，不等于晴/阴标签。阈值和训练窗口数直接列在 `analysis/scores.csv` 中。
 
-实质性负预测定义为 `y_pred < -1e-10`，原始 `<0` 及容差内负值另列。Ridge原635个极小负值均在容差内，实质性负值为0；SVR实质性负值498个。该统计规则不截断预测，不改变MAE/RMSE。
+大误差案例按三方法平均窗口MAE最大选取，起点为2019-06-03 17:30。案例指标和逐窗口胜出次数在运行分析时显示，不再保存额外文件。实测气象仅用于事后诊断。
 
-`analysis_nwp_svr` 中保留场景表、训练阈值、窗口分类、逐窗口误差、案例预测与气象数据及图片。正式原始预测和指标保持原状。
+实质负预测按 `y_pred < -1e-10` 统计，同时保留原始负值数与容差内负值数。Ridge实质负值0，SVR为498；容差规则不改变MAE、RMSE。详细讨论和引用见报告。

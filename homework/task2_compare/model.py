@@ -1,15 +1,46 @@
-"""Train-only rolling selection and frozen evaluation for NWP-SVR."""
-from dataclasses import dataclass
+"""NWP-SVR features, frozen predictor and three-method construction."""
 from copy import deepcopy
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import TransformedTargetRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVR
 
 from eneygyexpert.data import KEY_COLUMNS
 from eneygyexpert.window_models import ModelCapabilities
-from task2_config import NWP_COLUMNS
-from task2_features import make_features, make_regressor
+from eneygyexpert.rolling_models import create_model
+from config import NWP_COLUMNS, SVR_CANDIDATES
 
+FEATURE_NAMES = (*NWP_COLUMNS, 'clock_sin', 'clock_cos')
+
+
+def make_features(frame):
+    missing = set((*NWP_COLUMNS, 'ds')) - set(frame.columns)
+    if missing:
+        raise ValueError(f'Missing NWP-SVR inputs: {sorted(missing)}')
+    weather = frame[list(NWP_COLUMNS)].to_numpy(dtype=float)
+    if np.isinf(weather).any():
+        raise ValueError('NWP features contain infinity')
+    times = pd.to_datetime(frame['ds'])
+    phase = 2.0 * np.pi * (times.dt.hour * 60 + times.dt.minute) / 1440.0
+    # Clock encodings are not solar-position estimates; timezone is not inferred.
+    return np.column_stack((weather, np.sin(phase), np.cos(phase)))
+
+
+def make_regressor(params):
+    features_to_power = Pipeline([
+        ('imputer', SimpleImputer(strategy='median', keep_empty_features=True)),
+        ('feature_scaler', StandardScaler()),
+        ('svr', SVR(**params, cache_size=256)),
+    ])
+    # Both X and y scalers are fitted only by fit() on the supplied past records.
+    return TransformedTargetRegressor(
+        regressor=features_to_power, transformer=StandardScaler()
+    )
 
 @dataclass
 class SVRTuningDecision:
@@ -188,3 +219,16 @@ class FittedNWPSVR:
         del freq
         # No fitting, measured future weather, future actuals, or cross-window state.
         return self.predict_frame(window.future_covariates)
+
+def build_models(config):
+    return [
+        create_model('SeasonalNaive', h=config.h, season_length=config.season_length),
+        create_model(
+            'AutoRidge', h=config.h, season_length=config.season_length,
+            context_length=config.context, num_samples=config.num_samples,
+        ),
+        NWPSVRWindowModel(
+            SVR_CANDIDATES, max_train_points=config.svr_max_train_points,
+            min_history=config.context,
+        ),
+    ]

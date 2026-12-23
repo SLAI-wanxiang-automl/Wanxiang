@@ -1,5 +1,3 @@
-# Key runtime versions captured at handoff. Not a complete transitive lock.
-# Install together with the original energy-expert project, as documented.
 numpy==2.2.6
 pandas==2.3.3
 scipy==1.15.3
