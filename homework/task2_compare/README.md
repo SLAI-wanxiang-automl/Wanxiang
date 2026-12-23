@@ -1,7 +1,5 @@
 # Task 2：光伏预测方法比较
 
-实验报告见 [report.md](report.md)。代码和正式结果直接保存在本目录。
-
 ## 文件
 
 ```text
@@ -21,19 +19,9 @@ analysis/
     case.png         大误差窗口的功率及气象对照图
 ```
 
-原始数据使用仓库已有的 `packages/energy-expert/dataset/PVOD/station00.csv`，不重复复制。临时表格、重复单模型结果、集成结果、逐步长表和单独的案例CSV均不再导出。
+## 运行
 
-## 安装和运行
-
-使用Python 3.10，在 `homework/task2_compare` 执行：
-
-```bat
-python -m pip install -e ../../packages/energy-expert -r requirements.txt
-```
-
-`requirements.txt`固定关键依赖版本，不是完整传递依赖锁文件。
-
-首次训练（输出目录须为空）：
+首次训练：
 
 ```bat
 python run.py
@@ -55,8 +43,20 @@ python analysis.py --overwrite
 - SeasonalNaive：前一天同刻功率；AutoRidge：原仓库历史功率线性预测，原生搜索3次。
 - NWP–SVR：总/直接辐照度、温度、湿度预报和日内sin/cos，RBF核。固定6组候选C=1/10/100、gamma=scale/0.1、epsilon=0.05（标准化目标单位），使用91个训练内窗口选参。
 - 每次SVR拟合最多用起点以前2688点（28天）；缺失值处理、输入/目标标准化只在对应训练子集拟合，验证/测试区间内模型冻结。
-- Python/NumPy种子42；AutoRidge使用所装库默认采样器。`--num-samples`只控制AutoRidge试验数，SVR候选见 `config.py`。
+- 随机种子和确定性设置见下表。`--num-samples`只控制AutoRidge试验数，SVR候选见 `config.py`。
 - 三方案输入、训练样本上限和搜索预算不同，比较的是完整方案，不能仅归因于算法。NWP的起点可用性依照作业假设，CSV没有发布时间供独立审核。
+
+## 复现实验的随机种子
+
+| 环节 | 设置 | 代码或来源 |
+| --- | --- | --- |
+| Python `random` | `seed=42` | `config.py` 的 `ExperimentConfig.seed`，由 `run.py` 调用 `random.seed` |
+| NumPy | `seed=42` | 同一配置，由 `run.py` 调用 `np.random.seed` |
+| AutoRidge 超参数搜索 | Optuna `TPESampler(seed=0)`，3 次试验 | MLForecast 1.1.0 的 `AutoMLForecast.fit` 默认采样器；本项目未覆盖此默认值 |
+| SeasonalNaive | 无随机步骤 | 按前一天同刻功率预测 |
+| NWP–SVR | 固定枚举 6 组候选，无随机抽样 | `config.py` 的 `SVR_CANDIDATES`；scikit-learn 的 `SVR` 无 `random_state` 参数 |
+
+复现时保持依赖版本、数据、时间划分、候选参数及试验次数一致；Python/NumPy 的种子 42 不会覆盖 Optuna 自身的种子 0。环境和依赖的差异仍可能造成数值上的细微变化。
 
 ## 主要结果与分析规则
 
